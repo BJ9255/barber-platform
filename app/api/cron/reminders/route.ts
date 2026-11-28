@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { formatParis, sendPush } from '@/lib/push';
+import { RETENTION_DAYS } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,5 +45,16 @@ export async function GET(request: Request) {
     // Ménage : les abonnements des RDV passés ne servent plus
     await prisma.pushSubscription.deleteMany({ where: { role: 'client', slot: { startTime: { lt: now } } } });
 
-    return NextResponse.json({ sent: subs.length });
+    // RGPD : les coordonnées des clients sont effacées RETENTION_DAYS jours après leur RDV
+    // (le créneau reste, marqué réservé, mais sans plus aucune donnée personnelle)
+    const cutoff = new Date(now.getTime() - RETENTION_DAYS * 24 * 60 * 60 * 1000);
+    const { count: erased } = await prisma.slot.updateMany({
+        where: {
+            startTime: { lt: cutoff },
+            OR: [{ clientName: { not: null } }, { clientPhone: { not: null } }, { clientEmail: { not: null } }, { manageTokenHash: { not: null } }],
+        },
+        data: { clientName: null, clientPhone: null, clientEmail: null, manageTokenHash: null },
+    });
+
+    return NextResponse.json({ sent: subs.length, erased });
 }

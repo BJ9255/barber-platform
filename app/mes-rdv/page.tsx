@@ -265,6 +265,9 @@ export default function MyBookingsPage() {
                         </Reveal>
                     </section>
                 )}
+                <p className="mt-12 text-xs text-center opacity-70">
+                    Annuler un RDV efface aussitôt tes coordonnées. <Link href="/confidentialite" className="underline underline-offset-4 hover:text-gold">Confidentialité</Link>
+                </p>
             </main>
             {toasts}
         </div>

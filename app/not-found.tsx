@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { SHOP_NAME } from './components/ui';
+import { SHOP_NAME } from '@/lib/site';
 
 // Page introuvable : un ticket « hors service », avec un seul chemin pour repartir
 export default function NotFound() {

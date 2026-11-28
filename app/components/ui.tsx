@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 
-export const SHOP_NAME = 'Lagrobarber';
+import { SHOP_NAME } from '@/lib/site';
+export { SHOP_NAME };
 export const SERVICES = 'Coupe · Dégradé · Barbe';
 
 // Poteau de barbier : rayures rouge / blanc / bleu qui tournent en continu.

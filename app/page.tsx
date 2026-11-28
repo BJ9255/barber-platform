@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight, Bell, BellRing, CalendarPlus, Loader2, Sparkles,
 import { BarberPole, Logo, Reveal, SERVICES, SHOP_NAME, useToasts } from './components/ui';
 import { warp } from './components/TicketRain';
 import { generateClientDemoSlots } from './admin/demo';
+import { RETENTION_DAYS } from '@/lib/site';
 import {
   InstallButton, useInstallMode, getPushSubscription, pushErrorMessage, saveBooking, updateSavedBooking, type PushError,
 } from './components/pwa';
@@ -328,6 +329,7 @@ export default function BookingPage() {
               <Link href="/mes-rdv" className="underline underline-offset-4 hover:text-gold transition">Mes RDV</Link>
               <Link href="/admin" className="underline underline-offset-4 hover:text-gold transition">Espace coiffeur</Link>
               <Link href="/demo" className="underline underline-offset-4 hover:text-gold transition">Démo</Link>
+              <Link href="/confidentialite" className="underline underline-offset-4 hover:text-gold transition">Confidentialité</Link>
               <InstallButton className="press flex items-center gap-1.5 px-3 py-1.5 border-2 border-paper font-bold hover:bg-paper hover:text-navy" />
             </nav>
           </div>
@@ -474,7 +476,10 @@ export default function BookingPage() {
                   {submitting && <Loader2 size={20} className="animate-spin" />}
                   Confirmer ma réservation
                 </button>
-                <p className="text-xs text-center opacity-70">Tu pourras annuler à tout moment depuis « Mes RDV ».</p>
+                <p className="text-xs text-center opacity-70 leading-relaxed">
+                  Tu pourras annuler à tout moment depuis « Mes RDV ». Tes coordonnées servent uniquement à gérer ce rendez-vous
+                  et sont effacées {RETENTION_DAYS} jours après. <Link href="/confidentialite" className="underline underline-offset-2 hover:text-gold">Confidentialité</Link>
+                </p>
               </form>
             )}
 
@@ -552,6 +557,9 @@ export default function BookingPage() {
             <Link href="/admin" className="underline underline-offset-4 py-2">Coiffeur</Link>
             <Link href="/demo" className="underline underline-offset-4 py-2">Démo</Link>
           </span>
+        </div>
+        <div className="max-w-md mx-auto mt-3 text-xs opacity-70">
+          <Link href="/confidentialite" className="underline underline-offset-4 py-2">Mentions légales et confidentialité</Link>
         </div>
       </footer>
 

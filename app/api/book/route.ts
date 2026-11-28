@@ -2,6 +2,7 @@ import { after, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { createManageToken } from '@/lib/booking-token';
 import { formatParis, notifyBarber } from '@/lib/push';
+import { MAX_UPCOMING_PER_PHONE } from '@/lib/site';
 
 const PHONE_REGEX = /^\+?[0-9 .-]{8,20}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,6 +26,16 @@ export async function POST(request: Request) {
         }
         if (clientEmail && (clientEmail.length > 200 || !EMAIL_REGEX.test(clientEmail))) {
             return NextResponse.json({ error: 'Email invalide' }, { status: 400 });
+        }
+
+        // Anti-abus : un même numéro ne peut pas bloquer tout le planning
+        const digits = clientPhone.replace(/\D/g, '').slice(-9);
+        const upcoming = await prisma.slot.findMany({
+            where: { isBooked: true, startTime: { gt: new Date() }, clientPhone: { not: null } },
+            select: { clientPhone: true },
+        });
+        if (upcoming.filter(s => s.clientPhone!.replace(/\D/g, '').slice(-9) === digits).length >= MAX_UPCOMING_PER_PHONE) {
+            return NextResponse.json({ error: `Tu as déjà ${MAX_UPCOMING_PER_PHONE} rendez-vous à venir. Annules-en un depuis « Mes RDV » pour en prendre un autre.` }, { status: 429 });
         }
 
         // Réservation atomique : la mise à jour ne passe que si le créneau est encore libre

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Scissors, Ticket } from 'lucide-react';
-import { BarberPole, SHOP_NAME } from '../components/ui';
+import { BarberPole } from '../components/ui';
+import { SHOP_NAME } from '@/lib/site';
 
 export const metadata = { title: `Démo · ${SHOP_NAME}` };
 
